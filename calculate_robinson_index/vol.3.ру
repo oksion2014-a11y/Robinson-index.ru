@@ -1,0 +1,24 @@
+def calculate_robinson_index(heart_rate, systolic_blood_pressure):
+"""
+Функция для расчета индекса Робинсона (ИР).
+
+:param heart_rate: Частота сердечных сокращений (ЧСС)
+:param systolic_blood_pressure: Систолическое артериальное давление (САД)
+:return: Индекс Робинсона (ИР) и интерпретация
+"""
+# Рассчитываем индекс Робинсона
+robinson_index = heart_rate + (0.4 * systolic_blood_pressure)
+
+# Интерпретация значений ИР
+if robinson_index < 70:
+    interpretation = "Отличное состояние сердечно-сосудистой системы."
+elif 70 <= robinson_index < 85:
+    interpretation = "Показатели выше среднего (70–85), работа сердца в пределах нормы."
+elif 85 <= robinson_index < 95:
+    interpretation = "Средние показатели (85–95), работа сердца в пределах нормы."
+elif 95 <= robinson_index < 110:
+    interpretation = "Ниже среднего (95–110), возможны нарушения регуляции деятельности сердечно-сосудистой системы."
+else:
+    interpretation = "Существенно пониженные значения (≥110), возможны серьезные нарушения регуляции, вплоть до инфаркта миокарда."
+
+return robinson_index, interpretation
